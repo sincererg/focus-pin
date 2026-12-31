@@ -1,0 +1,11 @@
+{
+  "name": "focus-pin",
+  "version": "3.1.0",
+  "description": "Universal multimodal video/image keyframe extraction, visual attention annotation, and structured handout plugin (MCP + SKILL).",
+  "author": {
+    "name": "sincererg"
+  },
+  "repository": "https://github.com/sincererg/focus-pin",
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json"
+}

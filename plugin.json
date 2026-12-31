@@ -1,13 +1,13 @@
 {
   "name": "focus-pin",
-  "displayName": "Focus-Pin 三模态讲义标注",
-  "version": "3.0.0",
-  "description": "面向教学视频与板书讲题的三模态注意力工具：防遮挡增量抽帧、题目/步骤/圈画/语音逐层标注与旁侧实时讲义生成。",
+  "displayName": "Focus-Pin 通用视觉讲义插件",
+  "version": "3.1.0",
+  "description": "支持 Antigravity、Claude Code、Codex、Cursor 及标准 MCP 客户端的三模态视频/图片注意力标注与讲义生成插件。",
   "logo": "assets/logo.svg",
   "repository": "https://github.com/sincererg/focus-pin",
   "suggestedPrompts": [
     "用 focus-pin 分析这段讲题视频：标出题目、每一步板书、圈画重点和老师口述",
     "运行 focus-pin 板书讲题示例并生成带时间戳的旁侧讲义 Markdown",
-    "对齐这段视频的字幕文件与关键帧，整理成结构化复习笔记"
+    "批量分析多个视频链接，最后汇总一份跨视频统一规律总文档"
   ]
 }

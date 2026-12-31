@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "focus-pin": {
+      "command": "python",
+      "args": ["${PLUGIN_ROOT}/mcp_server.py"]
+    }
+  }
+}
