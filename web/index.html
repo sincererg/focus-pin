@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>focus-pin — 基于视觉注意力的图片关键信息标注与总结</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true">◎</span>
+      <div class="brand-text">
+        <h1>focus-pin</h1>
+        <p class="brand-subtitle">基于视觉注意力的图片关键信息标注与总结</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="modeBadge" class="mode-badge is-demo">检测运行模式...</span>
+      <button id="tryDemoBtn" class="btn btn-secondary" type="button">体验示例图</button>
+      <button id="uploadBtn" class="btn btn-primary" type="button">上传图片</button>
+    </div>
+  </header>
+
+  <!-- 主工作区：左侧画布 + 右侧总结 -->
+  <main class="workspace">
+    <!-- 左栏：图片与标注画布 -->
+    <section class="stage-panel" aria-label="图片标注区域">
+      <!-- 加载图片后显示的工具条 -->
+      <div id="stageToolbar" class="stage-toolbar hidden">
+        <div class="file-meta">
+          <span id="imageName" class="file-name">未选择图片</span>
+          <span id="imageResolution" class="file-size"></span>
+        </div>
+        <div class="toolbar-controls">
+          <label class="toggle-label" title="开启后，取消的关键区域将在图片上完全隐藏">
+            <input id="hideDisabledToggle" type="checkbox">
+            <span>隐藏已取消标注</span>
+          </label>
+          <button id="reanalyzeBtn" class="btn btn-ghost" type="button">重新识别</button>
+          <button id="changeImageBtn" class="btn btn-ghost" type="button">更换图片</button>
+        </div>
+      </div>
+
+      <!-- 上传空态区 -->
+      <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="点击或拖拽上传图片">
+        <div class="dropzone-icon" aria-hidden="true">🖼️</div>
+        <h2>上传一张本地图片开始标注</h2>
+        <p class="dropzone-hint">支持 PPT 截图、教程画面、网页截图（点击选择 / 拖拽到此 / 页面内 Ctrl+V 粘贴）</p>
+        <div class="dropzone-actions">
+          <button id="dropzoneUploadBtn" class="btn btn-primary" type="button">选择本地图片</button>
+          <button id="dropzoneDemoBtn" class="btn btn-secondary" type="button">加载内置示例图直接体验</button>
+        </div>
+      </div>
+
+      <!-- 图片渲染与标注叠加层 -->
+      <div id="canvasArea" class="canvas-area hidden">
+        <div class="image-frame">
+          <img id="previewImage" alt="待标注图片">
+          <div id="annotationLayer" class="annotation-layer" aria-label="关键信息标注层"></div>
+          <div id="loadingOverlay" class="loading-overlay hidden" role="status" aria-live="polite">
+            <div class="spinner" aria-hidden="true"></div>
+            <span>正在分析关键信息区域...</span>
+          </div>
+        </div>
+        <p class="stage-tip">提示：点击图片上的圆点或淡框可快速「取消 / 恢复」对应关键信息，悬停可预览标题。</p>
+      </div>
+    </section>
+
+    <!-- 右栏：提示条 + 总结卡片 + Markdown 导出 -->
+    <aside class="summary-panel" aria-label="关键信息总结与导出">
+      <div id="noticeBanner" class="notice-banner hidden" role="status"></div>
+
+      <!-- 总结卡片区 -->
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2>关键信息总结</h2>
+            <span id="activeCount" class="count-badge">0 / 0</span>
+          </div>
+          <button id="restoreAllBtn" class="btn-link hidden" type="button">全部恢复</button>
+        </div>
+        <div id="summaryList" class="summary-list">
+          <div class="empty-summary">
+            上传图片或点击「体验示例图」，AI 标注的 3–5 条关键信息会显示在这里。
+          </div>
+        </div>
+      </div>
+
+      <!-- Markdown 导出区 -->
+      <div class="panel-card export-card">
+        <div class="panel-header">
+          <h2>导出 Markdown 总结</h2>
+          <div class="export-actions">
+            <button id="copyMdBtn" class="btn btn-secondary btn-sm" type="button" disabled>复制</button>
+            <button id="downloadMdBtn" class="btn btn-primary btn-sm" type="button" disabled>导出 .md</button>
+          </div>
+        </div>
+        <textarea
+          id="markdownOutput"
+          class="markdown-output"
+          readonly
+          placeholder="当前已保留的关键信息会自动同步为 Markdown 文本..."
+        ></textarea>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 隐藏的文件选择输入框 -->
+  <input id="fileInput" type="file" accept="image/*" hidden>
+
+  <!-- 底部轻提示 -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

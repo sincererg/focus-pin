@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">
+  <!-- 背景底板 -->
+  <rect width="1200" height="750" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#2563eb"/>
+
+  <!-- 板块 1：核心标题与目标 [0.05, 0.06, 0.95, 0.21] -> x=60, y=45, w=1080, h=112 -->
+  <g>
+    <rect x="60" y="45" width="1080" height="112" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <rect x="88" y="72" width="6" height="58" rx="3" fill="#2563eb"/>
+    <text x="112" y="102" font-size="34" font-weight="700" fill="#0f172a">Focus-Pin：基于视觉注意力的图片关键信息标注</text>
+    <text x="112" y="134" font-size="18" fill="#64748b">面向 PPT 截图、教程画面与网页截图 · 自动聚焦 3–5 个关键区域 · 一键导出结构化 Markdown 笔记</text>
+    <rect x="975" y="78" width="132" height="38" rx="19" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="1041" y="103" font-size="15" font-weight="600" fill="#1d4ed8" text-anchor="middle">v1.0 示例页</text>
+  </g>
+
+  <!-- 板块 2：三步处理流水线 [0.05, 0.26, 0.56, 0.68] -> x=60, y=195, w=612, h=315 -->
+  <g>
+    <rect x="60" y="195" width="612" height="315" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="88" y="236" font-size="22" font-weight="700" fill="#0f172a">三步处理流水线</text>
+    <text x="88" y="262" font-size="14" fill="#64748b">从单张截图到可编辑总结笔记的端到端链路</text>
+
+    <!-- Step 1 -->
+    <rect x="88" y="286" width="160" height="148" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <circle cx="116" cy="316" r="14" fill="#2563eb"/>
+    <text x="116" y="321" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+    <text x="102" y="356" font-size="18" font-weight="700" fill="#0f172a">上传图片</text>
+    <text x="102" y="384" font-size="13" fill="#475569">支持点击选择、</text>
+    <text x="102" y="406" font-size="13" fill="#475569">拖拽与 Ctrl+V 粘贴</text>
+
+    <!-- 箭头 1 -> 2 -->
+    <line x1="254" y1="360" x2="278" y2="360" stroke="#94a3b8" stroke-width="2.5"/>
+    <polygon points="276,354 287,360 276,366" fill="#94a3b8"/>
+
+    <!-- Step 2 -->
+    <rect x="292" y="286" width="160" height="148" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+    <circle cx="320" cy="316" r="14" fill="#2563eb"/>
+    <text x="320" y="321" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+    <text x="306" y="356" font-size="18" font-weight="700" fill="#0f172a">视觉定位</text>
+    <text x="306" y="384" font-size="13" fill="#475569">调用多模态模型</text>
+    <text x="306" y="406" font-size="13" fill="#475569">输出归一化坐标框</text>
+
+    <!-- 箭头 2 -> 3 -->
+    <line x1="458" y1="360" x2="482" y2="360" stroke="#94a3b8" stroke-width="2.5"/>
+    <polygon points="480,354 491,360 480,366" fill="#94a3b8"/>
+
+    <!-- Step 3 -->
+    <rect x="496" y="286" width="150" height="148" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+    <circle cx="524" cy="316" r="14" fill="#16a34a"/>
+    <text x="524" y="321" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+    <text x="510" y="356" font-size="18" font-weight="700" fill="#0f172a">交互总结</text>
+    <text x="510" y="384" font-size="13" fill="#475569">点选取消/恢复</text>
+    <text x="510" y="406" font-size="13" fill="#475569">同步导出 Markdown</text>
+
+    <!-- 底部注释条 -->
+    <rect x="88" y="454" width="558" height="36" rx="8" fill="#f1f5f9"/>
+    <text x="104" y="478" font-size="13" fill="#334155">默认采用微圆点 + 极淡高亮框，避免遮挡原图中的文字与细节。</text>
+  </g>
+
+  <!-- 板块 3：核心设计指标 [0.60, 0.26, 0.95, 0.68] -> x=720, y=195, w=420, h=315 -->
+  <g>
+    <rect x="720" y="195" width="420" height="315" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="748" y="236" font-size="22" font-weight="700" fill="#0f172a">核心设计指标</text>
+    <text x="748" y="262" font-size="14" fill="#64748b">面向学习与开源复用的极简工程实践</text>
+
+    <!-- 指标 1 -->
+    <rect x="748" y="286" width="364" height="58" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="768" y="314" font-size="16" font-weight="700" fill="#1e293b">归一化坐标 [x1, y1, x2, y2]</text>
+    <text x="768" y="334" font-size="13" fill="#64748b">范围 0~1，自动适配任意分辨率与窗口缩放</text>
+
+    <!-- 指标 2 -->
+    <rect x="748" y="358" width="364" height="58" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="768" y="386" font-size="16" font-weight="700" fill="#1e293b">零构建环境 &amp; 零第三方依赖</text>
+    <text x="768" y="406" font-size="13" fill="#64748b">纯 Python 标准库 + 原生 HTML/CSS/JS</text>
+
+    <!-- 指标 3 -->
+    <rect x="748" y="430" width="364" height="58" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="768" y="458" font-size="16" font-weight="700" fill="#1e293b">内置演示模式（Demo Mode）</text>
+    <text x="768" y="478" font-size="13" fill="#64748b">无 API Key 时自动回退，拉下代码即刻体验</text>
+  </g>
+
+  <!-- 板块 4：版本演进结论 [0.05, 0.74, 0.95, 0.92] -> x=60, y=555, w=1080, h=135 -->
+  <g>
+    <rect x="60" y="555" width="1080" height="135" rx="14" fill="#0f172a"/>
+    <text x="92" y="600" font-size="22" font-weight="700" fill="#ffffff">版本演进路线与核心结论</text>
+    <text x="92" y="636" font-size="16" fill="#cbd5e1">v1 聚焦单张图片的最小可用闭环（上传 → 定位标注 → 交互筛选 → 导出 Markdown），代码简洁易于上手。</text>
+    <text x="92" y="666" font-size="15" fill="#93c5fd">v2 计划：接入视频关键帧抽取（FFmpeg / OpenCV 镜头切换检测与去重），生成带时间戳的图文学习笔记。</text>
+  </g>
+</svg>
