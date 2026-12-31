@@ -9,14 +9,14 @@ description: 面向板书讲题、实盘复盘、课程录屏与在线视频链�
 
 ## 工作流
 
-### 1. 输入获取（本地视频 / 在线链接）
+### 1. 输入获取 + 零 Token 注意力预筛选（省 Token 第一优先！）
 
-- **本地视频或截图**：直接用 `read_file` 的 `VideoOptions`（`ContentLayers: ["frames", "transcript"]`，长视频分段读取；或配合 FFmpeg 抽关键帧核对屏幕文字/数字）。
-- **在线视频链接（如 YouTube / B站）**：调用本机已安装的 `yt-dlp` 与 `FFmpeg` 下载至 `focus-pin/downloads/`：
-  ```powershell
-  py -m yt_dlp --remote-components ejs:github --js-runtimes "node:D:\node.exe" --write-subs --write-auto-subs --sub-lang "zh-Hans,zh-Hant,en" --convert-subs srt -f "bv*[height<=720][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b" --merge-output-format mp4 -o "downloads/%(title)s [%(id)s].%(ext)s" "<视频URL>"
-  ```
-  - 若目标平台返回登录/反机器人验证，**立即停止并如实告知用户**，仅在用户主动提供合法会话凭证时使用临时 Netscape cookies 文件（存于 scratch 目录，下载结束第一时间删除，严禁写入仓库或公开分享）。
+- **切忌把整段长视频按高帧率盲目喂给大模型**！
+- **在线视频链接（如 YouTube / B站）**：先调用 `focus_pin_download_video` / `yt-dlp` 下载至 `focus-pin/downloads/`（遇到登录/反机器人验证立即停止并如实告知用户）。
+- **本地视频预筛选**：优先调用 MCP 工具 `focus_pin_attention_prefilter`（或命令行 `python attention_trigger.py "<视频路径>" --out keyframes --max-frames 8 --min-gap 12 --srt "<可选字幕>" --json`）：
+  1. 在本地 **0 LLM Token** 完成 FFmpeg 单遍视觉变化扫描 + 声学语调/音量突增与停顿新起句检测 + 字幕关键词命中加权；
+  2. 自动剔除静音静止垃圾片段（`junkSegments`）；
+  3. 仅读取筛选出的少量高价值精选 JPG 关键帧进行深度分析，并在交付讲义时汇报 `tokenSavedPercent`（视觉 Token 节省比例）。
 
 ### 2. 单视频分析 → 反重力原生交互式讲义 Artifact
 

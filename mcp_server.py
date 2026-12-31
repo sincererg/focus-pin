@@ -27,6 +27,7 @@ BASE_DIR = Path(__file__).resolve().parent
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
+from attention_trigger import run_attention_prefilter, run_demo_prefilter
 from audio_asr import align_transcript_to_frames, detect_asr_engines, parse_srt_or_vtt
 from llm_client import analyze_image, resolve_runtime_config
 from video_extractor import (
@@ -36,7 +37,7 @@ from video_extractor import (
 )
 
 SERVER_NAME = "focus-pin"
-SERVER_VERSION = "3.1.0"
+SERVER_VERSION = "3.2.0"
 DEFAULT_PROTOCOL_VERSION = "2024-11-05"
 
 KIND_LABELS = {
@@ -99,6 +100,26 @@ TOOLS: List[Dict[str, Any]] = [
         "inputSchema": {
             "type": "object",
             "properties": {},
+        },
+    },
+    {
+        "name": "focus_pin_attention_prefilter",
+        "description": "【省 Token 首选】在本地执行零 LLM Token 多模态注意力预筛选（视觉突变 + 声学语调/音量/停顿 + 关键词 + 时间轴 NMS 去重），消除静音静止垃圾时间并只导出少量高价值关键帧，附带 Token 节省比例报告。",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "videoPath": {"type": "string", "description": "本地视频文件路径"},
+                "outDir": {"type": "string", "description": "输出目录，默认 keyframes"},
+                "maxFrames": {"type": "integer", "description": "最多保留高价值帧数，默认 8"},
+                "minGapSec": {"type": "integer", "description": "NMS 最小时间间隔秒数，默认 12"},
+                "srtPath": {"type": "string", "description": "可选字幕文件路径（命中关键词加权）"},
+                "keywords": {
+                    "type": "array",
+                    "description": "可选自定义关键词列表",
+                    "items": {"type": "string"},
+                },
+                "demo": {"type": "boolean", "description": "设为 true 可免视频演示预筛选报告"},
+            },
         },
     },
     {
@@ -383,8 +404,29 @@ def _tool_generate_handout(args: Dict[str, Any]) -> Tuple[Dict[str, Any], bool]:
     return {"markdown": markdown, "savedPath": saved_path}, False
 
 
+def _tool_attention_prefilter(args: Dict[str, Any]) -> Tuple[Dict[str, Any], bool]:
+    out_dir = str(args.get("outDir") or (BASE_DIR / "keyframes"))
+    if args.get("demo"):
+        return run_demo_prefilter(out_dir=out_dir), False
+    video_path = str(args.get("videoPath") or "").strip()
+    if not video_path:
+        return {"error": "请提供 videoPath，或传 demo=true 体验预筛选示例。"}, True
+    kws = args.get("keywords")
+    if isinstance(kws, str):
+        kws = [k.strip() for k in kws.split(",") if k.strip()]
+    return run_attention_prefilter(
+        video_path=video_path,
+        out_dir=out_dir,
+        max_frames=max(1, int(args.get("maxFrames") or 8)),
+        min_gap_sec=max(3, int(args.get("minGapSec") or 12)),
+        srt_path=str(args["srtPath"]).strip() if args.get("srtPath") else None,
+        keywords=kws if isinstance(kws, list) else None,
+    ), False
+
+
 TOOL_HANDLERS = {
     "focus_pin_status": lambda _args: _tool_status(),
+    "focus_pin_attention_prefilter": _tool_attention_prefilter,
     "focus_pin_extract_keyframes": _tool_extract_keyframes,
     "focus_pin_analyze_image": _tool_analyze_image,
     "focus_pin_parse_subtitles": _tool_parse_subtitles,
@@ -457,9 +499,9 @@ def _handle_jsonrpc(req: Dict[str, Any]) -> Optional[Dict[str, Any]]:
                 text = (
                     f"请使用 focus-pin MCP 工具分析视频：{target}。\n"
                     "1. 若为在线链接先调用 focus_pin_download_video 下载视频与字幕；\n"
-                    "2. 调用 focus_pin_extract_keyframes（mode='blackboard'）提取稳定关键帧；\n"
+                    "2. 【省 Token 第一步】优先调用 focus_pin_attention_prefilter 本地零 Token 预筛选，滤除垃圾片段，只读取筛选出的高价值关键帧；\n"
                     "3. 拆解 problem/step/mark/speech 四类渐进注意点；\n"
-                    "4. 调用 focus_pin_generate_handout 生成结构化讲义。"
+                    "4. 调用 focus_pin_generate_handout 生成结构化讲义并汇报节省的 Token 比例。"
                 )
             elif pname == "summarize_multi_video_patterns":
                 targets = pargs.get("targets", "<多个视频路径或链接>")

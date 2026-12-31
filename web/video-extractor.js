@@ -173,6 +173,51 @@
   }
 
   /**
+   * 轻量浏览器端声学能量（RMS 突增）曲线：无额外依赖，解码失败时静默返回 null
+   */
+  async function extractBrowserProsodyCurve(file, durationSec) {
+    try {
+      const AudioCtx = global.AudioContext || global.webkitAudioContext;
+      if (!AudioCtx) return null;
+      const buf = await file.arrayBuffer();
+      const ctx = new AudioCtx();
+      const audioBuf = await ctx.decodeAudioData(buf);
+      const ch = audioBuf.getChannelData(0);
+      const sr = audioBuf.sampleRate;
+      const dur = Math.max(1, Math.ceil(durationSec || audioBuf.duration));
+      const rmsPerSec = new Float32Array(dur);
+      let mean = 0;
+      for (let s = 0; s < dur; s++) {
+        const start = s * sr;
+        const end = Math.min(ch.length, (s + 1) * sr);
+        let sum = 0;
+        let cnt = 0;
+        const step = Math.max(1, Math.floor((end - start) / 4000));
+        for (let i = start; i < end; i += step) {
+          sum += ch[i] * ch[i];
+          cnt++;
+        }
+        const rms = cnt > 0 ? Math.sqrt(sum / cnt) : 0;
+        rmsPerSec[s] = rms;
+        mean += rms;
+      }
+      mean /= dur;
+      let variance = 0;
+      for (let s = 0; s < dur; s++) variance += (rmsPerSec[s] - mean) ** 2;
+      const std = Math.sqrt(variance / dur) || 1e-6;
+      const scores = new Float32Array(dur);
+      for (let s = 0; s < dur; s++) {
+        const z = Math.max(0, (rmsPerSec[s] - mean) / std);
+        scores[s] = Math.min(1, z / 3.0);
+      }
+      if (ctx.close) await ctx.close();
+      return scores;
+    } catch {
+      return null;
+    }
+  }
+
+  /**
    * 抽取视频关键帧（支持 blackboard 防遮挡增量模式 与 slides 翻页模式）
    */
   async function extractVideoKeyframes(file, options = {}, onProgress = () => {}) {
@@ -200,6 +245,9 @@
       if (!isFinite(duration) || duration <= 0) {
         throw new Error("无法获取视频时长，请换一个本地视频文件重试。");
       }
+
+      // 尝试本地提取声学能量曲线（零 Token 语调/音量加权，失败则静默降级为纯视觉）
+      const prosodyScores = await extractBrowserProsodyCurve(file, duration);
 
       const sampleW = 64;
       const sampleH = 36;
@@ -312,11 +360,18 @@
         await seekVideo(video, item.timestamp);
         const dataUrl = captureFrameDataUrl(video, 1280, 0.86);
         const tsLabel = formatTimestamp(item.timestamp);
+        const secIdx = Math.min(prosodyScores ? prosodyScores.length - 1 : 0, Math.max(0, Math.round(item.timestamp)));
+        const pScore = prosodyScores ? Number((prosodyScores[secIdx] || 0).toFixed(2)) : 0;
+        const triggerReason = pScore >= 0.45
+          ? `画面变化 ${item.sceneScore.toFixed(2)} + 音量突增 ${pScore.toFixed(2)}`
+          : `画面变化 ${item.sceneScore.toFixed(2)}`;
         frames.push({
           id: i + 1,
           timestamp: Number(item.timestamp.toFixed(2)),
           timestampLabel: tsLabel,
           sceneScore: Number(item.sceneScore.toFixed(2)),
+          prosodyScore: pScore,
+          triggerReason,
           fileName: `${file.name.replace(/\.[^/.]+$/, "")}-${tsLabel.replace(/:/g, "-")}.jpg`,
           dataUrl,
           mimeType: "image/jpeg",
@@ -329,10 +384,13 @@
       }
 
       assignTimeRanges(frames, duration);
+      const baseline = Math.max(1, Math.ceil(duration));
+      const tokenSavedPercent = Number((((baseline - frames.length) / baseline) * 100).toFixed(1));
       return {
         videoName: file.name,
         duration: Number(duration.toFixed(2)),
         engine: mode === "blackboard" ? "browser-blackboard" : "browser-slides",
+        tokenSavedPercent,
         frames,
       };
     } finally {

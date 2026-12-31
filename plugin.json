@@ -1,8 +1,8 @@
 {
   "name": "focus-pin",
   "displayName": "Focus-Pin 通用视觉讲义插件",
-  "version": "3.1.0",
-  "description": "支持 Antigravity、Claude Code、Codex、Cursor 及标准 MCP 客户端的三模态视频/图片注意力标注与讲义生成插件。",
+  "version": "3.2.0",
+  "description": "零 Token 多模态注意力预筛选（视觉突变 + 语调能量 + 关键词）与通用 MCP 视频/图片讲义插件。",
   "logo": "assets/logo.svg",
   "repository": "https://github.com/sincererg/focus-pin",
   "suggestedPrompts": [

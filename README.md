@@ -1,8 +1,14 @@
-# focus-pin v3.1
+# focus-pin v3.2
 
-> **任何 AI 智能体都能安装的通用视觉讲义插件** — 标准 MCP Server（stdio + HTTP）+ `SKILL.md` + 零依赖网页端
+> **省 Token 的通用 AI 智能体视觉讲义插件** — 零 Token 注意力预筛选 + 标准 MCP Server + `SKILL.md` + 零依赖网页端
 
-`focus-pin` 面向**教学讲题视频、黑板/白板推导录屏、实盘复盘与课程 PPT**，将画面拆解为四类渐进注意点：
+`focus-pin` 面向**教学讲题视频、黑板/白板推导录屏、实盘复盘与课程 PPT**。从 **v3.2.0** 起，新增**本地零 Token 多模态注意力预处理器（`attention_trigger.py`）**：
+- **视觉突变曲线**：FFmpeg 单遍扫描全片场景变化分，不落地废图
+- **声学语调与停顿检测**：纯 Python `wave/struct` 计算短时能量（RMS）与过零率（ZCR），锁定语调/音量突增与停顿 `≥1.5s` 后的新起句
+- **字幕关键词触发**：命中「注意/重点/关键/秒解/总结/口诀/背离/平仓」等词加权
+- **消除垃圾时间 + 时间轴 NMS 去重**：自动剔除静音静止垃圾段，仅把少量高价值关键帧送入大模型，大幅节省视觉 Token（13 分钟实盘视频实测可节省 **99%+** 1-FPS 等效视觉 Token）
+
+将画面拆解为四类渐进注意点：
 - **题目 / 结构（`problem`，蓝）**
 - **板书步骤 / 关键操作（`step`，绿）**
 - **圈画 / 箭头 / 关键位（`mark`，琥珀）**
@@ -41,10 +47,11 @@ python install.py --print-config
 
 ---
 
-## MCP 暴露的 6 个标准工具
+## MCP 暴露的 7 个标准工具
 
 | 工具名 | 作用 |
 | --- | --- |
+| `focus_pin_attention_prefilter` | **【省 Token 首选】**本地零 Token 三信号预筛选（视觉突变 + 语调能量 + 关键词 + NMS 去重），返回精选帧、垃圾段与 Token 节省比例 |
 | `focus_pin_status` | 检查 API Key、FFmpeg/OpenCV、Whisper/ASR 与 `yt-dlp` 可用性 |
 | `focus_pin_download_video` | 调用本机 `yt-dlp + FFmpeg` 下载公开在线视频与字幕至 `downloads/` |
 | `focus_pin_extract_keyframes` | 板书防遮挡增量抽帧 / PPT 翻页抽帧 + dHash 去重（传 `demo=true` 免视频体验） |

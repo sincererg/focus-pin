@@ -1,7 +1,7 @@
 {
   "name": "focus-pin",
-  "version": "3.1.0",
-  "description": "Universal multimodal video/image keyframe extraction, visual attention annotation, and structured handout plugin (MCP + SKILL).",
+  "version": "3.2.0",
+  "description": "Zero-token multimodal attention prefilter (visual scene + acoustic prosody + keywords) and universal MCP lecture handout plugin.",
   "author": {
     "name": "sincererg"
   },

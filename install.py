@@ -39,7 +39,7 @@ def install_codex() -> Path:
     dst.mkdir(parents=True, exist_ok=True)
     skill_src = BASE_DIR / "skills" / "focus-pin-video" / "SKILL.md"
     shutil.copy2(skill_src, dst / "SKILL.md")
-    for fname in ("mcp_server.py", "video_extractor.py", "audio_asr.py", "llm_client.py", "demo_data.py"):
+    for fname in ("mcp_server.py", "attention_trigger.py", "video_extractor.py", "audio_asr.py", "llm_client.py", "demo_data.py"):
         shutil.copy2(BASE_DIR / fname, dst / fname)
     print(f"[OK] 已安装到 OpenAI Codex Skill 目录：{dst}")
     return dst
