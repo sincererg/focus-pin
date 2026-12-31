@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">
+  <defs>
+    <linearGradient id="boardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#194d38"/>
+      <stop offset="100%" stop-color="#143d2c"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="600" fill="url(#boardBg)"/>
+  <rect x="8" y="8" width="944" height="584" rx="10" fill="none" stroke="#2d6a4f" stroke-width="4"/>
+
+  <text x="480" y="54" font-size="30" font-weight="700" fill="#fde047" text-anchor="middle">高一数学期末 · 利用奇偶性求函数最值</text>
+  <rect x="802" y="26" width="124" height="32" rx="16" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.28)"/>
+  <text x="864" y="48" font-size="14" font-weight="600" fill="#e2e8f0" text-anchor="middle">01:06 · 第 3 帧</text>
+
+  <text x="82" y="138" font-size="25" fill="#f8fafc" font-weight="600">设函数  f(x) = (x + 1)² / (x² + 1)  的最大值为 M，最小值为 m，</text>
+  <text x="82" y="174" font-size="25" fill="#f8fafc" font-weight="600">则  M + m = ______</text>
+  <ellipse cx="643" cy="129" rx="22" ry="18" fill="none" stroke="#fde047" stroke-width="3"/>
+  <ellipse cx="792" cy="129" rx="22" ry="18" fill="none" stroke="#fde047" stroke-width="3"/>
+  <line x1="126" y1="181" x2="294" y2="181" stroke="#fde047" stroke-width="3"/>
+
+  <text x="86" y="246" font-size="26" fill="#fef08a" font-weight="600">f(x) = (x + 1)² / (x² + 1)</text>
+  <text x="468" y="244" font-size="24" fill="#a7f3d0" font-weight="700">定义域：(-∞, +∞)（关于原点对称）</text>
+
+  <!-- 新增：分离常数 [0.08, 0.44, 0.44, 0.64] -->
+  <text x="90" y="308" font-size="26" fill="#f8fafc" font-weight="600">= (x² + 2x + 1) / (x² + 1)</text>
+  <text x="90" y="366" font-size="28" fill="#fef08a" font-weight="700">= 1 + 2x / (x² + 1)</text>
+
+  <text x="82" y="560" font-size="14" fill="rgba(226,232,240,0.6)">板书阶段 3/5：分子展开并整体除下 x²+1，分离常数得到 1 + 2x/(x²+1)</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">
+  <!-- 背景底板 -->
+  <rect width="1200" height="750" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#16a34a"/>
+
+  <!-- 板块 1：AI 插件与技能封装 [0.05, 0.06, 0.95, 0.21] -> x=60, y=45, w=1080, h=112 -->
+  <g>
+    <rect x="60" y="45" width="1080" height="112" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <rect x="88" y="72" width="6" height="58" rx="3" fill="#16a34a"/>
+    <text x="112" y="102" font-size="34" font-weight="700" fill="#0f172a">AI 插件与技能封装：接入反重力与 Codex</text>
+    <text x="112" y="134" font-size="18" fill="#64748b">通过标准 plugin.json + SKILL.md 打包 · 让不同 AI 助手都能复用关键帧抽帧与注意力标注能力</text>
+    <rect x="968" y="78" width="139" height="38" rx="19" fill="#dcfce7" stroke="#86efac"/>
+    <text x="1037" y="103" font-size="15" font-weight="600" fill="#166534" text-anchor="middle">06:48 · 第 3 帧</text>
+  </g>
+
+  <!-- 板块 2：插件目录标准结构 [0.05, 0.26, 0.56, 0.68] -> x=60, y=195, w=612, h=315 -->
+  <g>
+    <rect x="60" y="195" width="612" height="315" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="88" y="236" font-size="22" font-weight="700" fill="#0f172a">插件目录标准结构</text>
+    <text x="88" y="262" font-size="14" fill="#64748b">一个仓库同时支持独立 Web 应用、CLI 脚本与 AI 插件技能</text>
+
+    <rect x="88" y="284" width="556" height="202" rx="10" fill="#0f172a"/>
+    <text x="110" y="318" font-size="15" fill="#93c5fd" font-family="Consolas, monospace">focus-pin/</text>
+    <text x="110" y="346" font-size="14" fill="#e2e8f0" font-family="Consolas, monospace">├── plugin.json                  # 插件元信息与图标声明</text>
+    <text x="110" y="372" font-size="14" fill="#e2e8f0" font-family="Consolas, monospace">├── assets/logo.svg              # 高对比正方形插件图标</text>
+    <text x="110" y="398" font-size="14" fill="#86efac" font-family="Consolas, monospace">├── skills/focus-pin-video/</text>
+    <text x="110" y="424" font-size="14" fill="#86efac" font-family="Consolas, monospace">│   └── SKILL.md                 # AI 自动触发工作流指引</text>
+    <text x="110" y="450" font-size="14" fill="#fde68a" font-family="Consolas, monospace">└── video_extractor.py           # CLI 抽帧 + dHash 去重</text>
+    <text x="110" y="474" font-size="12.5" fill="#94a3b8" font-family="Consolas, monospace">    输出 manifest.json 与带时间戳的 summary.md</text>
+  </g>
+
+  <!-- 板块 3：时间轴笔记导出 [0.60, 0.26, 0.95, 0.68] -> x=720, y=195, w=420, h=315 -->
+  <g>
+    <rect x="720" y="195" width="420" height="315" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="748" y="236" font-size="22" font-weight="700" fill="#0f172a">时间轴笔记导出</text>
+    <text x="748" y="262" font-size="14" fill="#64748b">每一帧与每一条要点都能独立取消或恢复</text>
+
+    <rect x="748" y="286" width="364" height="58" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
+    <text x="768" y="314" font-size="15" font-weight="700" fill="#166534">[00:12] 架构总览</text>
+    <text x="768" y="334" font-size="13" fill="#475569">保留 4 / 4 条要点 · 点击缩略图秒切换</text>
+
+    <rect x="748" y="358" width="364" height="58" rx="10" fill="#f0f9ff" stroke="#bae6fd"/>
+    <text x="768" y="386" font-size="15" font-weight="700" fill="#0369a1">[02:35] 抽帧原理</text>
+    <text x="768" y="406" font-size="13" fill="#475569">保留 4 / 4 条要点 · 过滤重复冗余画面</text>
+
+    <rect x="748" y="430" width="364" height="58" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="768" y="458" font-size="15" font-weight="700" fill="#1d4ed8">[06:48] 插件落地</text>
+    <text x="768" y="478" font-size="13" fill="#475569">一键复制或导出完整 Markdown 学习笔记</text>
+  </g>
+
+  <!-- 板块 4：实战落地收益 [0.05, 0.74, 0.95, 0.92] -> x=60, y=555, w=1080, h=135 -->
+  <g>
+    <rect x="60" y="555" width="1080" height="135" rx="14" fill="#0f172a"/>
+    <text x="92" y="600" font-size="22" font-weight="700" fill="#ffffff">实战落地收益与使用建议</text>
+    <text x="92" y="636" font-size="16" fill="#cbd5e1">把 10 分钟课程视频压缩成 4–8 张高信息密度关键帧，既省视觉 Token 费用，又保留清晰的时间戳定位。</text>
+    <text x="92" y="666" font-size="15" fill="#86efac">支持在反重力中直接安装为插件技能，也支持通过 Codex 或本地 Web 端零依赖独立使用。</text>
+  </g>
+</svg>

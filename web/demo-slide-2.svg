@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">
+  <!-- 背景底板 -->
+  <rect width="1200" height="750" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#0ea5e9"/>
+
+  <!-- 板块 1：智能抽帧核心原理 [0.05, 0.06, 0.95, 0.21] -> x=60, y=45, w=1080, h=112 -->
+  <g>
+    <rect x="60" y="45" width="1080" height="112" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <rect x="88" y="72" width="6" height="58" rx="3" fill="#0ea5e9"/>
+    <text x="112" y="102" font-size="34" font-weight="700" fill="#0f172a">智能抽帧核心原理：从视频流中筛出重点画面</text>
+    <text x="112" y="134" font-size="18" fill="#64748b">借鉴 PySceneDetect 场景检测与 slides-extractor 感知去重思路 · 告别盲目均匀截图</text>
+    <rect x="968" y="78" width="139" height="38" rx="19" fill="#e0f2fe" stroke="#bae6fd"/>
+    <text x="1037" y="103" font-size="15" font-weight="600" fill="#0369a1" text-anchor="middle">02:35 · 第 2 帧</text>
+  </g>
+
+  <!-- 板块 2：分块场景变化检测 [0.05, 0.26, 0.48, 0.68] -> x=60, y=195, w=516, h=315 -->
+  <g>
+    <rect x="60" y="195" width="516" height="315" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="88" y="236" font-size="22" font-weight="700" fill="#0f172a">分块场景变化检测</text>
+    <text x="88" y="262" font-size="14" fill="#64748b">将采样帧缩放到 64×36，计算全局差与 4×3 局部块最大变化</text>
+
+    <!-- 网格示意图 -->
+    <g transform="translate(88, 286)">
+      <rect x="0" y="0" width="212" height="159" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+      <line x1="53" y1="0" x2="53" y2="159" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+      <line x1="106" y1="0" x2="106" y2="159" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+      <line x1="159" y1="0" x2="159" y2="159" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+      <line x1="0" y1="53" x2="212" y2="53" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+      <line x1="0" y1="106" x2="212" y2="106" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+      <!-- 高变化高亮块 -->
+      <rect x="55" y="55" width="49" height="49" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>
+      <rect x="108" y="55" width="49" height="49" rx="4" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="106" y="182" font-size="12" fill="#475569" text-anchor="middle">局部翻页/代码变化同样会被捕获</text>
+    </g>
+
+    <!-- 公式卡片 -->
+    <rect x="322" y="294" width="226" height="136" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="340" y="328" font-size="14" font-weight="700" fill="#0f172a">综合变化分公式</text>
+    <text x="340" y="358" font-size="13" fill="#0369a1">score = 0.55 × globalDiff</text>
+    <text x="340" y="382" font-size="13" fill="#0369a1">      + 0.45 × maxBlock</text>
+    <text x="340" y="412" font-size="12" fill="#64748b">默认灵敏度阈值：0.18 ~ 0.22</text>
+
+    <rect x="88" y="468" width="460" height="28" rx="6" fill="#f0f9ff"/>
+    <text x="102" y="487" font-size="12.5" fill="#0369a1">自适应采样：10 分钟课程仅扫描约 90 个时间点，数秒完成初筛</text>
+  </g>
+
+  <!-- 板块 3：dHash 感知去重 [0.52, 0.26, 0.95, 0.68] -> x=624, y=195, w=516, h=315 -->
+  <g>
+    <rect x="624" y="195" width="516" height="315" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="652" y="236" font-size="22" font-weight="700" fill="#0f172a">dHash 感知哈希去重</text>
+    <text x="652" y="262" font-size="14" fill="#64748b">过滤演讲者微动、鼠标移动以及回切到旧 PPT 的重复帧</text>
+
+    <!-- 流程卡片 -->
+    <rect x="652" y="286" width="136" height="92" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="720" y="318" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">9×8 灰度图</text>
+    <text x="720" y="344" font-size="12.5" fill="#64748b" text-anchor="middle">相邻像素比较</text>
+    <text x="720" y="364" font-size="12.5" fill="#0284c7" text-anchor="middle">生成 64-bit 指纹</text>
+
+    <line x1="794" y1="332" x2="816" y2="332" stroke="#94a3b8" stroke-width="2.5"/>
+    <polygon points="814,326 825,332 814,338" fill="#94a3b8"/>
+
+    <rect x="830" y="286" width="136" height="92" rx="10" fill="#ecfdf5" stroke="#86efac"/>
+    <text x="898" y="318" font-size="15" font-weight="700" fill="#166534" text-anchor="middle">汉明距离</text>
+    <text x="898" y="344" font-size="12.5" fill="#166534" text-anchor="middle">distance ≤ 8</text>
+    <text x="898" y="364" font-size="12.5" fill="#15803d" text-anchor="middle">判定为重复画面</text>
+
+    <line x1="972" y1="332" x2="994" y2="332" stroke="#94a3b8" stroke-width="2.5"/>
+    <polygon points="992,326 1003,332 992,338" fill="#94a3b8"/>
+
+    <rect x="1008" y="286" width="104" height="92" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="1060" y="318" font-size="15" font-weight="700" fill="#1d4ed8" text-anchor="middle">精选帧</text>
+    <text x="1060" y="344" font-size="12.5" fill="#1d4ed8" text-anchor="middle">保留高分帧</text>
+    <text x="1060" y="364" font-size="12.5" fill="#2563eb" text-anchor="middle">按时间排序</text>
+
+    <!-- 对比条 -->
+    <rect x="652" y="400" width="460" height="94" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="672" y="428" font-size="14" font-weight="700" fill="#1e293b">压缩效果示例（10 分钟教学视频）</text>
+    <text x="672" y="454" font-size="13" fill="#64748b">原始帧数：约 18,000 帧  →  均匀采样：90 帧</text>
+    <text x="672" y="478" font-size="13" font-weight="600" fill="#16a34a">智能去重后：仅保留 4–8 张高信息密度关键帧（省 Token 90%+）</text>
+  </g>
+
+  <!-- 板块 4：三引擎自动适配 [0.05, 0.74, 0.95, 0.92] -> x=60, y=555, w=1080, h=135 -->
+  <g>
+    <rect x="60" y="555" width="1080" height="135" rx="14" fill="#0f172a"/>
+    <text x="92" y="600" font-size="22" font-weight="700" fill="#ffffff">三引擎自动适配策略（开箱即用 + 可扩展）</text>
+    <text x="92" y="636" font-size="16" fill="#cbd5e1">① 网页端浏览器原生抽帧（零安装，直接拖入 MP4/WebM）  ·  ② FFmpeg scene 过滤器（命令行极速模式）</text>
+    <text x="92" y="666" font-size="15" fill="#7dd3fc">③ OpenCV 自适应分块检测（可选 pip install -r requirements-video.txt）· 全部引擎输出统一 manifest.json</text>
+  </g>
+</svg>

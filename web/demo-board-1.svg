@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">
+  <defs>
+    <linearGradient id="boardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#194d38"/>
+      <stop offset="100%" stop-color="#143d2c"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="600" fill="url(#boardBg)"/>
+  <rect x="8" y="8" width="944" height="584" rx="10" fill="none" stroke="#2d6a4f" stroke-width="4"/>
+
+  <!-- 顶部标题栏 -->
+  <text x="480" y="54" font-size="30" font-weight="700" fill="#fde047" text-anchor="middle">高一数学期末 · 利用奇偶性求函数最值</text>
+  <rect x="802" y="26" width="124" height="32" rx="16" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.28)"/>
+  <text x="864" y="48" font-size="14" font-weight="600" fill="#e2e8f0" text-anchor="middle">00:12 · 第 1 帧</text>
+
+  <!-- 题干区域 [0.06, 0.16, 0.94, 0.30] -->
+  <text x="82" y="138" font-size="25" fill="#f8fafc" font-weight="600">设函数  f(x) = (x + 1)² / (x² + 1)  的最大值为 M，最小值为 m，</text>
+  <text x="82" y="174" font-size="25" fill="#f8fafc" font-weight="600">则  M + m = ______</text>
+  <!-- 黄色圈画 M、m 与目标下划线 -->
+  <ellipse cx="643" cy="129" rx="22" ry="18" fill="none" stroke="#fde047" stroke-width="3"/>
+  <ellipse cx="792" cy="129" rx="22" ry="18" fill="none" stroke="#fde047" stroke-width="3"/>
+  <line x1="126" y1="181" x2="294" y2="181" stroke="#fde047" stroke-width="3"/>
+
+  <!-- 底部浅色粉笔槽提示 -->
+  <text x="82" y="560" font-size="14" fill="rgba(226,232,240,0.6)">板书阶段 1/5：读题审出函数式、最大值 M、最小值 m 以及目标 M + m</text>
+</svg>

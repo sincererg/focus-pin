@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">
+  <defs>
+    <linearGradient id="boardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#194d38"/>
+      <stop offset="100%" stop-color="#143d2c"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="600" fill="url(#boardBg)"/>
+  <rect x="8" y="8" width="944" height="584" rx="10" fill="none" stroke="#2d6a4f" stroke-width="4"/>
+
+  <text x="480" y="54" font-size="30" font-weight="700" fill="#fde047" text-anchor="middle">高一数学期末 · 利用奇偶性求函数最值</text>
+  <rect x="802" y="26" width="124" height="32" rx="16" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.28)"/>
+  <text x="864" y="48" font-size="14" font-weight="600" fill="#e2e8f0" text-anchor="middle">02:50 · 第 5 帧</text>
+
+  <text x="82" y="138" font-size="25" fill="#f8fafc" font-weight="600">设函数  f(x) = (x + 1)² / (x² + 1)  的最大值为 M，最小值为 m，</text>
+  <text x="82" y="174" font-size="25" fill="#f8fafc" font-weight="600">则  M + m = ______</text>
+  <ellipse cx="643" cy="129" rx="22" ry="18" fill="none" stroke="#fde047" stroke-width="3"/>
+  <ellipse cx="792" cy="129" rx="22" ry="18" fill="none" stroke="#fde047" stroke-width="3"/>
+  <line x1="126" y1="181" x2="294" y2="181" stroke="#fde047" stroke-width="3"/>
+
+  <text x="86" y="246" font-size="26" fill="#fef08a" font-weight="600">f(x) = (x + 1)² / (x² + 1)</text>
+  <text x="468" y="244" font-size="24" fill="#a7f3d0" font-weight="700">定义域：(-∞, +∞)（关于原点对称）</text>
+
+  <text x="90" y="308" font-size="26" fill="#f8fafc" font-weight="600">= (x² + 2x + 1) / (x² + 1)</text>
+  <text x="90" y="366" font-size="28" fill="#fef08a" font-weight="700">= 1 + 2x / (x² + 1)</text>
+  <ellipse cx="268" cy="358" rx="108" ry="30" fill="rgba(253,224,71,0.12)" stroke="#fde047" stroke-width="3.5"/>
+  <path d="M380 356 L450 356" stroke="#fde047" stroke-width="3"/>
+  <polygon points="446,350 460,356 446,362" fill="#fde047"/>
+  <text x="470" y="366" font-size="26" fill="#fde047" font-weight="700">奇函数</text>
+  <path d="M558 356 L608 356" stroke="#fde047" stroke-width="3"/>
+  <polygon points="604,350 618,356 604,362" fill="#fde047"/>
+  <text x="626" y="366" font-size="24" fill="#fde047" font-weight="700">关于 (0, 0) 对称</text>
+
+  <!-- 新增：步骤3 平移对称中心 [0.08, 0.72, 0.58, 0.81] -->
+  <text x="86" y="468" font-size="28" fill="#a7f3d0" font-weight="700">⇒  f(x) 关于 (0, 1) 中心对称</text>
+
+  <!-- 新增：步骤4 最终答案 [0.08, 0.83, 0.56, 0.93] -->
+  <text x="86" y="534" font-size="32" fill="#fde047" font-weight="800">∴  M + m = 2 × 1 = 2</text>
+  <line x1="126" y1="544" x2="424" y2="544" stroke="#fde047" stroke-width="3"/>
+  <line x1="126" y1="551" x2="424" y2="551" stroke="#fde047" stroke-width="3"/>
+
+  <!-- 新增：通法口诀总结框 [0.60, 0.72, 0.93, 0.93] -->
+  <rect x="580" y="436" width="308" height="118" rx="12" fill="rgba(124,58,237,0.22)" stroke="#c4b5fd" stroke-width="2"/>
+  <text x="600" y="468" font-size="18" fill="#ddd6fe" font-weight="700">口诀 · 通法提炼</text>
+  <text x="600" y="500" font-size="16" fill="#f5f3ff">若图像关于 (a, b) 中心对称：</text>
+  <text x="600" y="530" font-size="19" fill="#fde047" font-weight="700">f_max + f_min = 2b</text>
+</svg>

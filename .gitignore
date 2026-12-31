@@ -11,12 +11,19 @@ __pycache__/
 venv/
 env/
 
-# 临时文件与日志
+# 临时文件、抽帧输出与本地视频
 *.log
 *.tmp
 *.temp
 tmp/
 temp/
+keyframes/
+output/
+downloads/
+*.mp4
+*.mov
+*.mkv
+*.webm
 
 # 操作系统与编辑器文件
 .DS_Store

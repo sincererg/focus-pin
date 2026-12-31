@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>focus-pin — 基于视觉注意力的图片关键信息标注与总结</title>
+  <title>focus-pin v3 — 板书·圈画·语音 三模态渐进注意力工作台</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,107 +12,209 @@
     <div class="brand">
       <span class="brand-logo" aria-hidden="true">◎</span>
       <div class="brand-text">
-        <h1>focus-pin</h1>
-        <p class="brand-subtitle">基于视觉注意力的图片关键信息标注与总结</p>
+        <h1>focus-pin <span class="version-pill">v3</span></h1>
+        <p class="brand-subtitle">题目 · 板书步骤 · 圈画标记 · 老师口述 — 实时旁侧讲义生成</p>
       </div>
     </div>
     <div class="topbar-actions">
       <span id="modeBadge" class="mode-badge is-demo">检测运行模式...</span>
+      <button id="tryLectureBtn" class="btn btn-accent" type="button">体验板书讲题示例</button>
       <button id="tryDemoBtn" class="btn btn-secondary" type="button">体验示例图</button>
-      <button id="uploadBtn" class="btn btn-primary" type="button">上传图片</button>
+      <button id="uploadBtn" class="btn btn-primary" type="button">上传视频/图片</button>
     </div>
   </header>
 
-  <!-- 主工作区：左侧画布 + 右侧总结 -->
+  <!-- 主工作区：左画面与时间轴 + 右旁侧讲义文档 -->
   <main class="workspace">
-    <!-- 左栏：图片与标注画布 -->
-    <section class="stage-panel" aria-label="图片标注区域">
-      <!-- 加载图片后显示的工具条 -->
+    <!-- 左栏：画布、口述条与时间轴 -->
+    <section class="stage-panel" aria-label="画面标注与视频时间轴">
+      <!-- 顶部文件信息条 -->
       <div id="stageToolbar" class="stage-toolbar hidden">
         <div class="file-meta">
-          <span id="imageName" class="file-name">未选择图片</span>
+          <span id="imageName" class="file-name">未选择文件</span>
           <span id="imageResolution" class="file-size"></span>
         </div>
         <div class="toolbar-controls">
-          <label class="toggle-label" title="开启后，取消的关键区域将在图片上完全隐藏">
+          <label class="toggle-label" title="开启后，取消的注意点将在画面上完全隐藏">
             <input id="hideDisabledToggle" type="checkbox">
-            <span>隐藏已取消标注</span>
+            <span>隐藏已取消</span>
           </label>
-          <button id="reanalyzeBtn" class="btn btn-ghost" type="button">重新识别</button>
-          <button id="changeImageBtn" class="btn btn-ghost" type="button">更换图片</button>
+          <button id="changeImageBtn" class="btn btn-ghost" type="button">更换文件</button>
         </div>
       </div>
 
-      <!-- 上传空态区 -->
-      <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="点击或拖拽上传图片">
-        <div class="dropzone-icon" aria-hidden="true">🖼️</div>
-        <h2>上传一张本地图片开始标注</h2>
-        <p class="dropzone-hint">支持 PPT 截图、教程画面、网页截图（点击选择 / 拖拽到此 / 页面内 Ctrl+V 粘贴）</p>
-        <div class="dropzone-actions">
-          <button id="dropzoneUploadBtn" class="btn btn-primary" type="button">选择本地图片</button>
-          <button id="dropzoneDemoBtn" class="btn btn-secondary" type="button">加载内置示例图直接体验</button>
+      <!-- 视频模式控制条 -->
+      <div id="videoControls" class="video-controls hidden">
+        <div class="video-param-group">
+          <label class="inline-select">
+            <span>抽帧模式</span>
+            <select id="extractModeSelect">
+              <option value="blackboard" selected>板书讲题（防遮挡增量）</option>
+              <option value="slides">PPT 翻页切换</option>
+            </select>
+          </label>
+          <label class="inline-select">
+            <span>最大帧数</span>
+            <select id="maxFramesSelect">
+              <option value="4">4 帧</option>
+              <option value="6" selected>6 帧</option>
+              <option value="8">8 帧</option>
+              <option value="12">12 帧</option>
+            </select>
+          </label>
+          <label class="inline-select">
+            <span>灵敏度</span>
+            <select id="thresholdSelect">
+              <option value="0.10">高（细微板书）</option>
+              <option value="0.16" selected>中（推荐）</option>
+              <option value="0.26">低（大步骤）</option>
+            </select>
+          </label>
+        </div>
+        <div class="video-action-group">
+          <button id="reextractBtn" class="btn btn-ghost" type="button" disabled>重新抽帧</button>
+          <button id="toggleTranscriptBtn" class="btn btn-secondary btn-sm" type="button">导入/编辑语音稿</button>
+          <button id="analyzeLectureBtn" class="btn btn-primary btn-sm" type="button">三模态融合分析</button>
         </div>
       </div>
 
-      <!-- 图片渲染与标注叠加层 -->
-      <div id="canvasArea" class="canvas-area hidden">
-        <div class="image-frame">
-          <img id="previewImage" alt="待标注图片">
-          <div id="annotationLayer" class="annotation-layer" aria-label="关键信息标注层"></div>
-          <div id="loadingOverlay" class="loading-overlay hidden" role="status" aria-live="polite">
-            <div class="spinner" aria-hidden="true"></div>
-            <span>正在分析关键信息区域...</span>
-          </div>
-        </div>
-        <p class="stage-tip">提示：点击图片上的圆点或淡框可快速「取消 / 恢复」对应关键信息，悬停可预览标题。</p>
-      </div>
-    </section>
-
-    <!-- 右栏：提示条 + 总结卡片 + Markdown 导出 -->
-    <aside class="summary-panel" aria-label="关键信息总结与导出">
-      <div id="noticeBanner" class="notice-banner hidden" role="status"></div>
-
-      <!-- 总结卡片区 -->
-      <div class="panel-card">
-        <div class="panel-header">
-          <div class="panel-title-group">
-            <h2>关键信息总结</h2>
-            <span id="activeCount" class="count-badge">0 / 0</span>
-          </div>
-          <button id="restoreAllBtn" class="btn-link hidden" type="button">全部恢复</button>
-        </div>
-        <div id="summaryList" class="summary-list">
-          <div class="empty-summary">
-            上传图片或点击「体验示例图」，AI 标注的 3–5 条关键信息会显示在这里。
-          </div>
-        </div>
-      </div>
-
-      <!-- Markdown 导出区 -->
-      <div class="panel-card export-card">
-        <div class="panel-header">
-          <h2>导出 Markdown 总结</h2>
-          <div class="export-actions">
-            <button id="copyMdBtn" class="btn btn-secondary btn-sm" type="button" disabled>复制</button>
-            <button id="downloadMdBtn" class="btn btn-primary btn-sm" type="button" disabled>导出 .md</button>
+      <!-- 语音稿/字幕导入抽屉 -->
+      <div id="transcriptDrawer" class="transcript-drawer hidden">
+        <div class="transcript-drawer-header">
+          <span>语音讲解稿 / 字幕对齐（支持 .srt / .vtt 或 `[00:12] 文本`）</span>
+          <div class="transcript-drawer-actions">
+            <button id="importSrtBtn" class="btn btn-secondary btn-sm" type="button">导入字幕文件</button>
+            <button id="alignSpeechBtn" class="btn btn-primary btn-sm" type="button">按时间轴对齐到帧</button>
+            <button id="closeTranscriptBtn" class="btn btn-ghost" type="button">收起</button>
           </div>
         </div>
         <textarea
-          id="markdownOutput"
-          class="markdown-output"
-          readonly
-          placeholder="当前已保留的关键信息会自动同步为 Markdown 文本..."
+          id="transcriptInput"
+          class="transcript-textarea"
+          placeholder="粘贴带时间戳的老师语音稿或 .srt 字幕，例如：&#10;[00:12] 来看黑板上的这道题，设 f(x)=(x+1)²/(x²+1)...&#10;[00:32] 分母 x²+1 恒正，定义域是全体实数..."
         ></textarea>
+        <input id="srtFileInput" type="file" accept=".srt,.vtt,.txt" hidden>
+      </div>
+
+      <!-- 抽帧进度条 -->
+      <div id="extractProgress" class="extract-progress hidden" role="status" aria-live="polite">
+        <div class="progress-track">
+          <div id="extractProgressFill" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <span id="extractProgressText" class="progress-text">正在准备抽取关键帧...</span>
+      </div>
+
+      <!-- 空态上传区 -->
+      <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="点击或拖拽上传视频或图片">
+        <div class="dropzone-icon" aria-hidden="true">🎓</div>
+        <h2>上传教学视频或板书截图，实时生成旁侧讲义</h2>
+        <p class="dropzone-hint">
+          融合 <strong>题目识别 + 逐步板书 OCR + 圈画箭头定位 + 老师口述对齐</strong>。支持拖入 <code>.mp4 / .webm / .mov</code> 或截图（浏览器本地零依赖防遮挡抽帧）
+        </p>
+        <div class="dropzone-actions">
+          <button id="dropzoneLectureBtn" class="btn btn-accent" type="button">体验板书讲题示例（5 帧·7 节点）</button>
+          <button id="dropzoneUploadBtn" class="btn btn-primary" type="button">选择本地视频 / 图片</button>
+          <button id="dropzoneDemoBtn" class="btn btn-secondary" type="button">加载示例 PPT 图</button>
+        </div>
+      </div>
+
+      <!-- 画面与标注层 -->
+      <div id="canvasArea" class="canvas-area hidden">
+        <div class="image-frame">
+          <img id="previewImage" alt="待标注画面">
+          <div id="annotationLayer" class="annotation-layer" aria-label="视觉注意力标注层"></div>
+          <div id="loadingOverlay" class="loading-overlay hidden" role="status" aria-live="polite">
+            <div class="spinner" aria-hidden="true"></div>
+            <span id="loadingText">正在执行三模态分析...</span>
+          </div>
+        </div>
+
+        <!-- 标注图例 -->
+        <div class="kind-legend" aria-label="注意点类型图例">
+          <span class="legend-item"><i class="dot dot-problem"></i>题目</span>
+          <span class="legend-item"><i class="dot dot-step"></i>板书步骤</span>
+          <span class="legend-item"><i class="dot dot-mark"></i>圈画/箭头</span>
+          <span class="legend-item"><i class="dot dot-speech"></i>口述/口诀</span>
+        </div>
+
+        <!-- 当前帧老师口述字幕条 -->
+        <div id="frameSpeechBar" class="frame-speech-bar hidden">
+          <span class="speech-tag">🎙 本帧老师口述</span>
+          <p id="frameSpeechText" class="speech-text"></p>
+        </div>
+      </div>
+
+      <!-- 视频关键帧时间轴缩略图条 -->
+      <div id="timelineBar" class="timeline-bar hidden" aria-label="关键帧时间轴">
+        <div class="timeline-header">
+          <span class="timeline-title">关键帧时间轴</span>
+          <span id="timelineMeta" class="timeline-meta">0 帧</span>
+        </div>
+        <div id="timelineList" class="timeline-list"></div>
+      </div>
+    </section>
+
+    <!-- 右栏：旁侧讲义文档工作台（双标签页） -->
+    <aside class="summary-panel" aria-label="渐进注意点与旁侧讲义文档">
+      <div id="noticeBanner" class="notice-banner hidden" role="status"></div>
+
+      <div class="panel-card side-workbench">
+        <!-- 双标签页切换头 -->
+        <div class="workbench-tabs">
+          <button id="tabPointsBtn" class="tab-btn is-active" type="button">
+            注意点列表 <span id="activeCount" class="count-badge">0 / 0</span>
+          </button>
+          <button id="tabDocBtn" class="tab-btn" type="button">
+            旁侧文档（实时讲义）
+          </button>
+        </div>
+
+        <!-- 标签页 1：渐进注意点列表 -->
+        <div id="pointsPane" class="tab-pane">
+          <div class="pane-subbar">
+            <div id="scopeToggleGroup" class="scope-group">
+              <button id="scopeAllBtn" class="scope-btn is-active" type="button">全部步骤</button>
+              <button id="scopeFrameBtn" class="scope-btn" type="button">仅当前帧</button>
+            </div>
+            <button id="restoreAllBtn" class="btn-link hidden" type="button">全部恢复</button>
+          </div>
+          <div id="summaryList" class="summary-list">
+            <div class="empty-summary">
+              点击上方 <strong>「体验板书讲题示例」</strong> 或上传本地视频/图片，逐步板书注意点、圈画重点与口述提醒会按时间顺序显示在这里。
+            </div>
+          </div>
+        </div>
+
+        <!-- 标签页 2：旁侧实时结构化讲义文档 -->
+        <div id="docPane" class="tab-pane hidden">
+          <div class="pane-subbar">
+            <div class="scope-group">
+              <button id="docViewRichBtn" class="scope-btn is-active" type="button">排版阅读</button>
+              <button id="docViewMdBtn" class="scope-btn" type="button">Markdown 源码</button>
+            </div>
+            <div class="export-actions">
+              <button id="copyMdBtn" class="btn btn-secondary btn-sm" type="button" disabled>复制</button>
+              <button id="downloadMdBtn" class="btn btn-primary btn-sm" type="button" disabled>导出 .md</button>
+            </div>
+          </div>
+          <div id="docRichPreview" class="doc-rich-preview">
+            <p class="doc-empty">尚无内容。加载示例或分析视频后，旁侧结构化讲义会实时生成在这里。</p>
+          </div>
+          <textarea
+            id="markdownOutput"
+            class="markdown-output hidden"
+            readonly
+            placeholder="实时同步的 Markdown 讲义源码..."
+          ></textarea>
+        </div>
       </div>
     </aside>
   </main>
 
-  <!-- 隐藏的文件选择输入框 -->
-  <input id="fileInput" type="file" accept="image/*" hidden>
-
-  <!-- 底部轻提示 -->
+  <input id="fileInput" type="file" accept="image/*,video/*" hidden>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <script src="video-extractor.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
